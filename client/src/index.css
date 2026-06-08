@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── VoiceTranscriber: dark tech / audio processing palette ── */
+    /* Deep slate-navy surfaces, violet accent, technical mono type */
+
+    --background: 224 15% 8%;
+    --foreground: 220 10% 90%;
+
+    --card: 224 13% 11%;
+    --card-foreground: 220 10% 90%;
+
+    --popover: 224 14% 10%;
+    --popover-foreground: 220 10% 90%;
+
+    --primary: 254 80% 66%;         /* violet #7c5de8 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 224 13% 16%;
+    --secondary-foreground: 220 10% 80%;
+
+    --muted: 224 13% 14%;
+    --muted-foreground: 220 8% 55%;
+
+    --accent: 195 75% 45%;          /* cyan accent */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 224 12% 18%;
+    --input: 224 13% 14%;
+    --ring: 254 80% 66%;
+
+    --radius: 0.5rem;
+
+    /* Custom */
+    --color-waveform: #7c5de8;
+    --color-speaker-1: #7c5de8;
+    --color-speaker-2: #06b6d4;
+    --color-speaker-3: #10b981;
+    --color-speaker-4: #f59e0b;
+    --color-speaker-5: #ef4444;
+    --color-speaker-6: #ec4899;
+  }
+
+  /* Light mode override */
+  .light {
+    --background: 220 15% 96%;
+    --foreground: 224 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 20% 12%;
+
+    --primary: 254 65% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 92%;
+    --secondary-foreground: 224 15% 25%;
+
+    --muted: 220 10% 94%;
+    --muted-foreground: 224 10% 45%;
+
+    --accent: 195 75% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 85%;
+    --input: 220 10% 92%;
+    --ring: 254 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Satoshi', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  code, pre, .mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+/* ── Waveform animation ── */
+@keyframes waveform-pulse {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.waveform-bar {
+  @apply inline-block rounded-full;
+  background: var(--color-waveform);
+  animation: waveform-pulse 1.2s ease-in-out infinite;
+}
+.waveform-bar:nth-child(2) { animation-delay: 0.15s; }
+.waveform-bar:nth-child(3) { animation-delay: 0.3s; }
+.waveform-bar:nth-child(4) { animation-delay: 0.45s; }
+.waveform-bar:nth-child(5) { animation-delay: 0.6s; }
+
+/* ── Drop zone ── */
+.drop-zone {
+  @apply border-2 border-dashed border-border rounded-xl transition-all duration-200;
+}
+.drop-zone.drag-over {
+  @apply border-primary bg-primary/5;
+}
+
+/* ── Transcript ── */
+.transcript-segment {
+  @apply relative pl-4 py-2 rounded-lg border border-transparent transition-colors hover:bg-muted/40;
+}
+.transcript-segment::before {
+  content: '';
+  @apply absolute left-0 top-3 bottom-3 w-1 rounded-full;
+  background: var(--spk-color, hsl(var(--primary)));
+}
+
+/* ── Speaker pill ── */
+.speaker-pill {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  color: white;
+}
+
+/* ── Scrollbar (dark) ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-muted-foreground/30; }
+
+/* ── Upload progress ring ── */
+@keyframes spin-ring {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Fade slide in ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.25s ease-out; }
